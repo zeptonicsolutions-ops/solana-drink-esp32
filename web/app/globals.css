@@ -33,5 +33,5 @@ button {
 }
 
 .thankyou-emoji {
-  animation: bounce-soft 1.4s ease-in-out infinite;
+  animation: thankyou-pop 0.55s ease-out;
 }

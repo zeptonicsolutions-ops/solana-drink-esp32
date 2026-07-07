@@ -8,9 +8,10 @@ type Props = {
   signature?: string;
   explorer?: string;
   onAgain: () => void;
+  loading?: boolean;
 };
 
-const ThankYou: FC<Props> = ({ sol, seconds, signature, explorer, onAgain }) => {
+const ThankYou: FC<Props> = ({ sol, seconds, signature, explorer, onAgain, loading }) => {
   return (
     <div
       className="thankyou-card"
@@ -37,14 +38,7 @@ const ThankYou: FC<Props> = ({ sol, seconds, signature, explorer, onAgain }) => 
       >
         Thank you for paying!
       </h2>
-      <p
-        style={{
-          margin: 0,
-          fontSize: '1.35rem',
-          fontWeight: 600,
-          color: '#86efac',
-        }}
-      >
+      <p style={{ margin: 0, fontSize: '1.35rem', fontWeight: 600, color: '#86efac' }}>
         Enjoy your drink
       </p>
       <p style={{ margin: '1rem 0 0', color: '#cbd5e1', fontSize: 14, lineHeight: 1.5 }}>
@@ -75,20 +69,29 @@ const ThankYou: FC<Props> = ({ sol, seconds, signature, explorer, onAgain }) => 
 
       <button
         type="button"
-        onClick={onAgain}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!loading) onAgain();
+        }}
+        disabled={!!loading}
         style={{
           marginTop: '1.5rem',
           padding: '0.85rem 1.4rem',
           borderRadius: 12,
           border: 'none',
-          background: 'linear-gradient(90deg, #0ea5e9, #22c55e)',
+          background: loading
+            ? 'rgba(148,163,184,0.5)'
+            : 'linear-gradient(90deg, #0ea5e9, #22c55e)',
           color: '#fff',
           fontWeight: 700,
           fontSize: 15,
           width: '100%',
+          opacity: loading ? 0.8 : 1,
+          cursor: loading ? 'wait' : 'pointer',
         }}
       >
-        Pay again / next customer
+        {loading ? 'Starting new order…' : 'Pay again / next customer'}
       </button>
     </div>
   );
